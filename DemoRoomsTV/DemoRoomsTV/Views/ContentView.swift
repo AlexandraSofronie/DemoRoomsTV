@@ -1,17 +1,29 @@
 import SwiftUI
 
 struct ContentView: View {
+    @Environment(RoomViewModel.self) private var viewModel
+
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
+        NavigationStack {
+            List {
+                ForEach(viewModel.rooms) { room in
+                    NavigationLink {
+                        RoomDetailView(room: room)
+                    } label: {
+                        RoomRowView(room: room)
+                    }
+                }
+                .onDelete(perform: remove)
+            }
+            .navigationTitle("Rooms")
         }
-        .padding()
+    }
+
+    func remove(at offsets: IndexSet) {
+        viewModel.deleteRooms(at: offsets)      
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView().environment(RoomViewModel())
 }

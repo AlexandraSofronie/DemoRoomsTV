@@ -1,6 +1,7 @@
 import Foundation
 
-struct Room{
+struct Room: Identifiable {
+    let id = UUID()
     var name:String
     var capacity: Int
     var hasVideo = false
